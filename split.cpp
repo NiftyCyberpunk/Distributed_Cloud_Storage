@@ -12,20 +12,20 @@ namespace fs = std::filesystem;
 void split(const fs::path& inputPath, const fs::path& outputDir, int chunkSize = 1){
 
     std::ifstream file(inputPath, std::ios::binary);
-
     if(!file.is_open()){
-        std::cerr <<"File not found"<<std::endl;
+        std::cerr <<"Error: File not found"<<std::endl;
         return;
     }
 
     fs::create_directories(outputDir);
+    
 
     std::ofstream manifest(outputDir / "manifest.txt");
-
     if(!manifest.is_open()){
-        std::cerr <<"Cannot create or open the manifest file"<<std::endl;
+        std::cerr <<"Error: Cannot create or open the manifest file"<<std::endl;
         return;
     }
+
     const size_t CHUNK_SIZE = chunkSize * 1024 * 1024;
     std::vector<unsigned char> buffer(CHUNK_SIZE);
     size_t chunkIndex = 0;
@@ -49,7 +49,7 @@ void split(const fs::path& inputPath, const fs::path& outputDir, int chunkSize =
 
 int main(){
     fs::path outputFolder = "Storage";
-    fs::path inputFile = "1.mkv";
+    fs::path inputFile = "demon-slayer-corps.3840x2160.mp4";
 
     split(inputFile, outputFolder);
 }
