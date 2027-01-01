@@ -50,6 +50,8 @@ void merge(const fs::path& manifestPath, const fs::path& chunksDir, const fs::pa
 
         if(hash != manifestHash){
             std::cerr <<"Error: Data Corruption on chunk dectected. "<< chunkIdx<<std::endl;
+            file.close();
+            fs::remove(outputPath);
             return;
         }
 

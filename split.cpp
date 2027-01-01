@@ -41,7 +41,7 @@ void split(const fs::path& inputPath, const fs::path& outputDir, int chunkSize =
             chunk.write(reinterpret_cast<const char*>(buffer.data()), bytesRead);
         }
         manifest <<hexString<<"\n";
-        std::cout << "Chunk " << chunkIndex++ <<" -> " << hexString << " (" << bytesRead/1024 << " bytes)\n";
+        std::cout << "Chunk " << chunkIndex++ <<" -> " << hexString << " (" << bytesRead/1024 << " KB)\n";
     }
 
     std::cout << "\nDone! Wrote " << chunkIndex << " chunks and manifest.txt\n";
@@ -49,7 +49,7 @@ void split(const fs::path& inputPath, const fs::path& outputDir, int chunkSize =
 
 int main(){
     fs::path outputFolder = "Storage";
-    fs::path inputFile = "demon-slayer-corps.3840x2160.mp4";
+    fs::path inputFile = "exact2mb_zeros.bin";
 
     split(inputFile, outputFolder);
 }
