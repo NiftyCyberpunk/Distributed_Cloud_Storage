@@ -1,11 +1,11 @@
-#include "headerFiles/picosha2.h"
-#include <cstddef>
-#include <filesystem>
-#include <fstream>
-#include <ios>
-#include <iostream>
-#include <ostream>
-#include <vector>
+# include "headerFiles/picosha2.h"
+# include <cstddef>
+# include <filesystem>
+# include <fstream>
+# include <ios>
+# include <iostream>
+# include <ostream>
+# include <vector>
 namespace fs = std::filesystem;
 
 void merge(const fs::path& manifestPath, const fs::path& chunksDir, const fs::path& outputPath){

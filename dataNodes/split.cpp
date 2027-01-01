@@ -49,7 +49,7 @@ void split(const fs::path& inputPath, const fs::path& outputDir, int chunkSize =
 
 int main(){
     fs::path outputFolder = "Storage";
-    fs::path inputFile = "exact2mb_zeros.bin";
+    fs::path inputFile = "demon-slayer-corps.3840x2160.mp4";
 
     split(inputFile, outputFolder);
 }
